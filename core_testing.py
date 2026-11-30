@@ -7,7 +7,7 @@ import tempfile
 
 def temp_dataset(string):
     file = tempfile.mkdtemp()
-    path = ps.path.join(file, "test_product_dataset.csv")
+    path = os.path.join(file, "test_product_dataset.csv")
     with open(path, "w") as dataset:
         dataset.write(string)
     return path
@@ -38,7 +38,12 @@ class Core_Testing(unittest.TestCase):
         with again.assertRaises(ValueError):
                 core.add_product("Trimmer",2, 65.55, "Empty")
 
-
+    def _sold_sort_function(again):
+        core.add_product("Product 1", 3, 6, "2023-03-11")
+        core.add_product("Product 2", 3, 6, "2023-03-11")
+        core.add_product("Product NULL", 0, 6, "2023-03-11")
+        product_name = [pro["Object"] for pro in core.product_in_stock()]
+        again.assertEqual(product_name, ["Product 1", "Product 2"])
 
 
 
