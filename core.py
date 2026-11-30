@@ -27,6 +27,8 @@ def load_product_data(data_set):
                     "Quantity": float(row["Quantity"]),
                     "Date Added": product_date(row["Date Added"])
                 })
+    except FileExistsError:
+        pass
     except FileNotFoundError:
         print(f"File {data_set} not found.")
 
@@ -57,15 +59,23 @@ def product_in_stock(sort_text = ""):
     show_data.sort(key = product_sorting)
     return show_data
 
+def product_si():
+    initial_product = 0
+    for product in product_data:
+        if int(product["Product ID"]) > initial_product:
+            initial_product = int(product["Product ID"])
+        return str(initial_product + 1)
+
 def add_product(product_name, product_quantity, product_price, pdt_date = ""):
     product_name = product_name.strip()
     if product_name == "":
         raise ValueError("Please input a name for the product!!")
     if product_quantity < 0:
         raise ValueError("Please enter a value greater than zero (0)")
-    if product_date < 0:
+    if product_price <= 0:
         raise ValueError("Invalid price, please enter a value greater than zero")
     product = {
+            "Product ID": product_si(),
             "Product Name": product_name,
             "Price": product_price,
             "Quantity": product_quantity,
@@ -89,10 +99,10 @@ def remove_product_quantity(product, amount):
 def sell_product(product, quantity, sale_date = ""):
     if quantity <= 0:
         raise ValueError("The quantity of the product must be above zero (0)")
-    if quantity >= product["Product Quantity"]:
+    if quantity > product["Product Quantity"]:
         raise ValueError(f'The total amount of the product is {product["Product Quantity"]}, please try again!')
     sold_date = product_date(sale_date)
-    if date < product["Product Date"]:
+    if sold_date < product["Product Date"]:
         raise ValueError("The sale date cannot be added for the product added date, please try again")
     product["Product Quantity"] -= quantity
     sell_data = {
