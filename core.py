@@ -8,7 +8,7 @@ sale_history_data = []
 def product_date(text):
     text = text.strip()
     if text == "":
-        return date.today(). isoformat()
+        return date.today()
     try:
         return datetime.strptime(text, "%Y-%m-%d").date()
     except ValueError:
@@ -29,8 +29,8 @@ def load_product_data(data_set):
                 })
     except FileExistsError:
         pass
-    except FileNotFoundError:
-        print(f"File {data_set} not found.")
+    except (KeyError, ValueError):
+        raise ValueError("Invalid data format in the dataset. Please check the file.")
 
 def save_product_data(data_set):
     with open(data_set, mode='w', newline='') as file:
@@ -91,7 +91,7 @@ def remove_product_quantity(product, amount):
     if amount <= 0:
         raise ValueError("Please enter a product quantity above zero (0)")
     if amount >= product["Quantity"]:
-        product.remove(product)
+        product_data.remove(product)
         return True
     product["Quantity"] -= amount
     return False
@@ -122,6 +122,4 @@ def total_values():
     for product in stock:
         units += product["Quantity"]
         values += product["Quantity"] * product["Price"]
-    return len(stock)
-    return units
-    return values
+    return len(stock), units, values
