@@ -1,10 +1,9 @@
 Product ID,Product Name,Price,Quantity,Date Added
-"""product_name,product_date,product_quantity,product_price"""
 1,Sample 1,20.01,10,2026-01-15
-2,Sample 1,83.22,24,2026-02-15
-3,Sample 1,23.99,15,2026-10-05
-4,Sample 1,45.50,30,2026-11-20
-5,Sample 1,15.75,12,2026-03-14
-6,Sample 1,30.00,18,2026-12-01
-7,Sample 1,50.00,25,2026-04-22
-8,Sample 1,40.98,20,2026-05-30
+2,Sample 2,83.22,24,2026-02-15
+3,Sample 3,23.99,15,2026-10-05
+4,Sample 4,45.50,30,2026-11-20
+5,Sample 5,15.75,12,2026-03-14
+6,Sample 6,30.00,18,2026-12-01
+7,Sample 7,50.00,25,2026-04-22
+8,Sample 8,40.98,20,2026-05-30
