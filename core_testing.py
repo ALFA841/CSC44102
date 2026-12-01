@@ -94,6 +94,31 @@ class Core_Testing(unittest.TestCase):
         with again.assertRaises(ValueError):
              core.product_date("11-03-2023")
 
+    def test_save_reload(again):
+        core.add_product("Trimmer",2, 5, "2023-03-11")
+        core.add_product("Shaver",2, 5, "2023-03-11")
+        core.add_product("Fan",4, 5, "2023-03-11")
+        path = temp_dataset(core.save_data())
+        core.product_data.clear()
+        core.sale_history_data.clear()
+        core.load_data(path)
+        again.assertEqual(len(core.product_data), 3)
+        again.assertEqual(len(core.sale_history_data), 1)
+
+    def test_save_reload_empty(again):
+        path = temp_dataset(core.save_data())
+        core.product_data.clear()
+        core.sale_history_data.clear()
+        core.load_data(path)
+        again.assertEqual(len(core.product_data), 0)
+        again.assertEqual(len(core.sale_history_data), 0)
+
+    def test_save_reload_invalid(again):
+        path = temp_dataset("Invalid Data")
+        core.product_data.clear()
+        core.sale_history_data.clear()
+        with again.assertRaises(ValueError):
+            core.load_data(path)
 
 if __name__ == "__main__":
      unittest.main()
