@@ -1,4 +1,4 @@
-Product ID,Procust Name,Price,Quantity,Date Added
+Product ID,Product Name,Price,Quantity,Date Added
 """product_name,product_date,product_quantity,product_price"""
 1,Sample 1,20.01,10,2026-01-15
 2,Sample 1,83.22,24,2026-02-15
