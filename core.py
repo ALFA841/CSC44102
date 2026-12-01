@@ -53,7 +53,7 @@ def product_in_stock(sort_text = ""):
     show_data = []
 
     for product in product_data:
-        if product["Product Quantity"] > 0 and sort_text.lower() in product["Product Name"].lower():
+        if product["Quantity"] > 0 and sort_text.lower() in product["Product Name"].lower():
             show_data.append(product)
 
     show_data.sort(key = product_sorting)
@@ -64,7 +64,7 @@ def product_si():
     for product in product_data:
         if int(product["Product ID"]) > initial_product:
             initial_product = int(product["Product ID"])
-        return str(initial_product + 1)
+    return str(initial_product + 1)
 
 def add_product(product_name, product_quantity, product_price, pdt_date = ""):
     product_name = product_name.strip()
@@ -90,23 +90,23 @@ def delete_product(product):
 def remove_product_quantity(product, amount):
     if amount <= 0:
         raise ValueError("Please enter a product quantity above zero (0)")
-    if amount >= product["Product Quantity"]:
+    if amount >= product["Quantity"]:
         product.remove(product)
         return True
-    product["Product Quantity"] -= amount
+    product["Quantity"] -= amount
     return False
 
 def sell_product(product, quantity, sale_date = ""):
     if quantity <= 0:
         raise ValueError("The quantity of the product must be above zero (0)")
-    if quantity > product["Product Quantity"]:
-        raise ValueError(f'The total amount of the product is {product["Product Quantity"]}, please try again!')
+    if quantity > product["Quantity"]:
+        raise ValueError(f'The total amount of the product is {product["Quantity"]}, please try again!')
     sold_date = product_date(sale_date)
-    if sold_date < product["Product Date"]:
+    if sold_date < product["Date Added"]:
         raise ValueError("The sale date cannot be added for the product added date, please try again")
-    product["Product Quantity"] -= quantity
+    product["Quantity"] -= quantity
     sell_data = {
-        "Product Name": product["Name"],
+        "Product Name": product["Product Name"],
         "Sell Date": sold_date,
         "Quantity Sold": quantity,
         "Product Price": product["Price"],
@@ -120,8 +120,8 @@ def total_values():
     units = 0
     values = 0
     for product in stock:
-        units += product["Product Quantity"]
-        values += product["Product Quantity"] * product["Product Price"]
+        units += product["Quantity"]
+        values += product["Quantity"] * product["Price"]
     return len(stock)
     return units
     return values
