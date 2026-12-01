@@ -43,11 +43,10 @@ def enter_product_date(inputed_date):
     # Prompt the user to enter a date in the format YYYY-MM-DD
     while True:
         date_string = input(inputed_date).strip()
-        if date_string == "":
-            # Return today's date if the input is empty
-            return date.today().isoformat()  
         try:
-            return datetime.strptime(date_string, "%Y-%m-%d").date().isoformat()
+            # Validate the date format using the core.product_date function
+            core.product_date(date_string)
+            return date_string
         except ValueError:
             print("Invalid date format. Please enter the date in YYYY-MM-DD format.")
 
