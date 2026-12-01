@@ -17,23 +17,24 @@ def product_date(text):
 def load_product_data(data_set):
     product_data.clear()
     try:
-        with open(data_set, mode='r', newline='') as file:
-            reader = csv.DictReader(file)
+        with open(data_set, mode='r', newline='', encoding='utf-8') as file:
+            reader = csv.DictReader(file, skipinitialspace=True)
             for row in reader:
-                product_data.append({
-                    "Product ID": row["Product ID"],
-                    "Product Name": row["Product Name"],
-                    "Price": float(row["Price"]),
-                    "Quantity": float(row["Quantity"]),
-                    "Date Added": product_date(row["Date Added"])
+                try:
+                    product_data.append({
+                        "Product ID": row["Product ID"],
+                        "Product Name": row["Product Name"],
+                        "Price": float(row["Price"]),
+                        "Quantity": float(row["Quantity"]),
+                        "Date Added": product_date(row["Date Added"])
                 })
+                except KeyError:
+                    raise ValueError("Missing required fields in the dataset. Please check the file.")
     except FileExistsError:
         pass
-    except (KeyError, ValueError):
-        raise ValueError("Invalid data format in the dataset. Please check the file.")
 
 def save_product_data(data_set):
-    with open(data_set, mode='w', newline='') as file:
+    with open(data_set, mode='w', newline='', encoding='utf-8') as file:
         fieldnames = ["Product ID", "Product Name", "Price", "Quantity", "Date Added"]
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
