@@ -168,13 +168,18 @@ def view_inventory():
     input("\nPress Enter to return to the main menu...")
 
 def save_inventory():
-    products_ready_for_sale = ready_products()
-    # Save the product data to a file
-    if not product_data:
+    # Use the core.product_in_stock function to get products in stock
+    products_ready_for_sale = core.product_in_stock()
+    if not products_ready_for_sale:
+        print("No products in inventory to save.")
+        return
+    
+    if not core.product_data:
         print("No products to save.")
         return
 
     try:
+        core.save_product_data("product_data.csv")
         with open("inventory_data.txt", "w") as file:
             file.write("=" * frame_width + "\n")
             file.write(f'{"#":<15}{"Inventory Data":^{frame_width - 30}}{"#":>15}\n')
@@ -183,13 +188,11 @@ def save_inventory():
             file.write(f"{"S.I":<6}{"Product Name":<20}{"Date":<15}{"Quantity":<10}{"Price":<10}{"Total":<12}\n")
             file.write("=" * frame_width + "\n")
 
-            gross_price = 0
-
             for index, product in enumerate(products_ready_for_sale, start=1):
-                total_price = float(product["Quantity"]) * float(product["Price"])
-                gross_price += total_price
+                total_price = product["Quantity"] * product["Price"]
                 file.write(f"{index:<6}{product['Name']:<20}{product['Date']:<15}{product['Quantity']:<10}{product['Price']:<10}{total_price:<12}\n")
 
+            count, units, gross_price = core.total_values()
             file.write("=" * frame_width + "\n")
             file.write(f"{"Gross Price#":<6}{"":<20}{"":<15}{"":<10}{"":<10}{gross_price:<2}\n")
             file.write("=" * frame_width + "\n")
@@ -200,7 +203,7 @@ def save_inventory():
         print(f"An error occurred while saving inventory data: {error_occured}")
 
 def delete_inventory():
-    products_ready_for_sale = ready_products()
+    products_ready_for_sale = core.product_in_stock()
     if not products_ready_for_sale:
         print("No products in inventory to delete.")
         input("Press Enter to return to the main menu...")
@@ -227,15 +230,12 @@ def delete_inventory():
         print("Invalid choice. Returning to the main menu...")
         return
 
-    #Display the inventory for the user to know the products before deletion 
-    sorted_inventory = sorted(products_ready_for_sale, key=lambda product: product["Name"])
-
     print("=" * frame_width)
     print(f"{"S.I":<6}{"Product Name":<20}{"Date":<15}{"Quantity":<10}{"Price":<10}{"Total":<12}")
     print("=" * frame_width)
 
-    for index, product in enumerate(sorted_inventory, start=1):
-        total_price = float(product["Quantity"]) * float(product["Price"])
+    for index, product in enumerate(products_ready_for_sale, start=1):
+        total_price = product["Quantity"] * float(product["Price"])
         print(f"{index:<6}{product['Name']:<20}{product['Date']:<15}{product['Quantity']:<10}{product['Price']:<10}{total_price:<12}")
 
     print("=" * frame_width)
@@ -246,9 +246,10 @@ def delete_inventory():
             print("Deletion cancelled.")
             return
         elif 1 <= delete_index <= len(products_ready_for_sale):
+            deleted_product = products_ready_for_sale[delete_index - 1]
             if user_choice == '1':
                 #Here the product is deleted completely from the inventory
-                deleted_product = products_ready_for_sale.pop(delete_index - 1)
+                core.delete_product(products_ready_for_sale[delete_index - 1])
                 print(f"Deleted product: {deleted_product['Name']}")
             elif user_choice == '2':
                 """
@@ -257,22 +258,21 @@ def delete_inventory():
                 Otherwise, the specified quantity is subtracted from the product's quantity.
                 """
                 quantity_to_delete = int(input("Enter the quantity to delete: "))
-                if quantity_to_delete <= 0:
-                    print("Quantity must be a positive integer. Deletion cancelled.")
-                    return
-                elif quantity_to_delete >= products_ready_for_sale[delete_index - 1]["Quantity"]:
-                    deleted_product = products_ready_for_sale.pop(delete_index - 1)
-                    print(f"Deleted product: {deleted_product['Name']}")
-                else:
-                    products_ready_for_sale[delete_index - 1]["Quantity"] -= quantity_to_delete
-                    print(f"Deleted {quantity_to_delete} from product: {products_ready_for_sale[delete_index - 1]['Name']}")
+                try:
+                    if core.remove_product_quantity(deleted_product, quantity_to_delete):
+                        print(f"Deleted product: {deleted_product['Name']}")
+                    else:
+                        print(f"Deleted {quantity_to_delete} from product: {deleted_product['Name']}")
+                except ValueError:
+                    print("Invalid input. Please enter a valid integer.")
         else:
             print("Invalid S.I. Please enter a valid number.")
     except ValueError:
         print("Invalid input. Please enter a valid integer.")
+        return
 
 def sale_inventory():
-    products_ready_for_sale = ready_products()
+    products_ready_for_sale = core.product_in_stock()
 
     if not products_ready_for_sale:
         print("No products in stock for sale.")
@@ -286,7 +286,7 @@ def sale_inventory():
     print("=" * frame_width)
 
     for index, product in enumerate(products_ready_for_sale, start=1):
-        total_price = float(product["Quantity"]) * float(product["Price"])
+        total_price = product["Quantity"] * product["Price"]
         print(f"{index:<6}{product['Name']:<20}{product['Quantity']:<10}{product['Price']:<10}{total_price:<12.2f}")
     print("=" * frame_width)
 
