@@ -93,23 +93,19 @@ def add_inventory():
     product_added = []
 
     for i in range(1, num_products + 1):
-        product_name = input(f"Enter the name of product {i}: ")
-        product_quantity = get_product_quantity(i)
-        product_date = enter_product_date(f"Enter the date for product {i} (YYYY-MM-DD) or leave blank for today: ")
-        # Use the same price for all products added in this batch
-        product_price = get_product_price()
-        
-        #product_added.append([product_name, product_date, product_quantity, product_price])
-        #product_added.append(product)
-        
-        product = {
-            "Name": product_name,
-            "Date": product_date,
-            "Quantity": product_quantity,
-            "Price": product_price,
-        }
-        product_data.append(product)
-        product_added.append(product)
+        while True:
+            product_name = input(f"Enter the name of product {i}: ")
+            product_quantity = get_product_quantity(i)
+            product_date = enter_product_date(f"Enter the date for product {i} (YYYY-MM-DD) or leave blank for today: ")
+            # Use the same price for all products added in this batch
+            product_price = get_product_price()
+
+            try:
+                product = core.add_product(product_name, product_quantity, product_price, product_date)
+                product_added.append(product)
+                break  # Exit the loop if the product is added successfully
+            except ValueError as e:
+                print(f"Error adding product: {e}. Please try again.")
 
     print("=" * frame_width)
     print(f'{"#":<15}{"Add Inventory":^{frame_width - 30}}{"#":>15}')
@@ -120,7 +116,7 @@ def add_inventory():
 
     gross_price = 0
     for index, product in enumerate(product_added, start=1):
-        total_price = float(product["Quantity"]) * float(product["Price"])
+        total_price = product["Quantity"] * product["Price"]
         gross_price += total_price
         print(f"{index:<6}{product['Name']:<20}{product['Date']:<15}{product['Quantity']:<10}{product['Price']:<10}{total_price:<12}")
 
