@@ -127,6 +127,7 @@ def add_inventory():
     input("\nPress Enter to return to the main menu...")
 
 # This helper function is to get the products that are in stock (quantity > 0) and sort them alphabetically by product name.
+"""
 def ready_products():
     product_in_stock = []
 
@@ -138,9 +139,10 @@ def ready_products():
     #Sorting operation in alphabetical order of the product names to make it easier for the user to find a specific product in stock.
     product_in_stock.sort(key=lambda product: product["Name"])
     return product_in_stock
+"""
 
 def view_inventory():
-    products_ready_for_sale = ready_products()
+    products_ready_for_sale = core.product_in_stock()  # Use the core.product_in_stock function to get products in stock
     if not products_ready_for_sale:
         print("No products in inventory.")
         input("Press Enter to return to the main menu...")
@@ -152,17 +154,13 @@ def view_inventory():
     #print("\n" + "=" * frame_width)
     print(f"{"S.I":<6}{"Product Name":<20}{"Date":<15}{"Quantity":<10}{"Price":<10}{"Total":<12}")
     print("=" * frame_width)
-
-    gross_price = 0
-
-    # Sort by product name
-    sorted_inventory = sorted(products_ready_for_sale, key=lambda product: product["Name"])
+    
     #for index, product in enumerate(product_data, start=1):
-    for index, product in enumerate(sorted_inventory, start=1):
-        total_price = float(product["Quantity"]) * float(product["Price"])
-        gross_price += total_price
+    for index, product in enumerate(products_ready_for_sale, start=1):
+        total_price = product["Quantity"] * product["Price"]
         print(f"{index:<6}{product['Name']:<20}{product['Date']:<15}{product['Quantity']:<10}{product['Price']:<10}{total_price:<12}")
 
+    count, units, gross_price = core.total_values()
     print("=" * frame_width)
     print(f"{"Gross Price#":<6}{"":<20}{"":<15}{"":<10}{"":<10}{gross_price:<2}")
     print("=" * frame_width)
