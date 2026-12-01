@@ -1,16 +1,18 @@
-from itertools import product
+#from itertools import product
 import os
-from datetime import datetime, date
-import csv
+#from datetime import datetime, date
+#import csv
+import core
 
 frame_width = 75
 
-# Product dataset storing table.
-product_data = []
-# This list is to store sale history dataset.
-sale_history_data = []
+#These lists are already implimented in the core.py file and are used to store the product dataset and sale history dataset.
+#product_data = []
+#sale_history_data = []
 
 def preload_datasets():
+    #The following code was initially used to preload the product dataset from a CSV file. However, it has been commented out to avoid redundancy and potential errors. The product dataset is now preloaded from a CSV file in the core.py file, and this function is no longer necessary.
+    """
     folder_path = os.path.dirname(os.path.abspath(__file__))
     file_path = os.path.join(folder_path, "product_data.csv")
     # Preload product dataset from a CSV file
@@ -27,6 +29,14 @@ def preload_datasets():
                 product_data.append(product)
     except FileNotFoundError:
         print("Product data file not found. Starting with an empty product dataset.")
+        pass 
+    """
+    #New preload function, the core.py file is now responsible for preloading the product dataset and read from the CSV file.
+    try:
+        core.load_product_data("product_data.csv")
+    except ValueError as e:
+        print(f"Error loading product data: {e}")
+        print("Starting with an empty product dataset.")
         pass
 
 def enter_product_date(inputed_date):
