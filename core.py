@@ -30,7 +30,7 @@ def load_product_data(data_set):
                 })
                 except KeyError:
                     raise ValueError("Missing required fields in the dataset. Please check the file.")
-    except FileExistsError:
+    except FileNotFoundError:
         pass
 
 def save_product_data(data_set):
