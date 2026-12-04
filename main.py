@@ -282,12 +282,12 @@ def sale_inventory():
     print("=" * frame_width)
     print(f'{"#":<15}{"Sale Inventory":^{frame_width - 30}}{"#":>15}')
     print("=" * frame_width)
-    print(f"{"S.I":<6}{"Product Name":<20}{"Quantity":<10}{"Price":<10}{"Total":<12}")
+    print(f"{"S.I":<6}{"Product Name":<20}{"Date":<15}{"Quantity":<10}{"Price":<10}{"Total":<12}")
     print("=" * frame_width)
 
     for index, product in enumerate(products_ready_for_sale, start=1):
         total_price = product["Quantity"] * product["Price"]
-        print(f"{index:<6}{product['Product Name']:<20}{product['Quantity']:<10}{product['Price']:<10.2f}{total_price:<12.2f}")
+        print(f"{index:<6}{product['Product Name']:<20}{str(product['Date Added']):<15}{product['Quantity']:<10}{product['Price']:<10.2f}{total_price:<12.2f}")
     print("=" * frame_width)
 
     try:
