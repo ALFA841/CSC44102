@@ -27,6 +27,15 @@ def chart_reloader():
         count, quant, total_price = core.total_inventory_value()
         container["Total"].config(text=f"Total: ${num_to_str(total)}       Quantity: {num_to_str(quant)}       Total Price: {total_price:.2f}")
 
+def product_selected():
+    chart = container["chart"]
+    selected_item = chart.selection()
+    if selected_item:
+        index = chart.index(selected_item)
+        product = visible_products[index]
+        container["selected_product"] = product
+    else:
+        container["selected_product"] = None
 
 def make_frame():
     frame = tk.Tk()
