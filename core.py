@@ -1,3 +1,9 @@
+# GenAI Acknowledgement:
+# I acknowledge the use of Claude (Claude Opus 5.5, Anthropic, https://claude.ai/)
+# as a GenAI-assisted reviewer.
+# It provided feedback on potential improvements.
+# I reviewed the suggestion, checked the code, and tested it myself.
+
 import os
 import csv
 from datetime import datetime, date
@@ -30,7 +36,7 @@ def load_product_data(data_set):
                 })
                 except KeyError:
                     raise ValueError("Missing required fields in the dataset. Please check the file.")
-    except FileExistsError:
+    except FileNotFoundError:
         pass
 
 def save_product_data(data_set):
