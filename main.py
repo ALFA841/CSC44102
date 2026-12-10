@@ -1,7 +1,10 @@
-#from itertools import product
+# GenAI Acknowledgement:
+# I acknowledge the use of Claude (Claude Opus 5.5, Anthropic, https://claude.ai/)
+# as a GenAI-assisted reviewer.
+# It provided feedback on potential improvements.
+# I reviewed the suggestion, checked the code, and tested it myself.
+
 import os
-#from datetime import datetime, date
-#import csv
 import core
 
 frame_width = 75
